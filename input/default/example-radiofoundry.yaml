@@ -1,0 +1,9 @@
+# Radio settings copied into the RadioFoundry codeplug.
+# Set your callsign, name and DMR ID.
+settings:
+  defaultID: id1
+  boot:
+    message1: AA1AA       # up to 16 characters
+    message2: $DATE
+radioIDs:
+  - dmr: {id: id1, name: AA1AA, number: 1234567}   # name: up to 8 characters

@@ -26,5 +26,6 @@ CodeplugRecipe(
     output_anytone=True,
     output_dmrconfig=[(cp_dir / "example-d878uv.conf")],
     output_farnsworth=[(cp_dir / "example-md-uv380.json")],
-    output_gb3gf=True
+    output_gb3gf=True,
+    output_radiofoundry=[(cp_dir / "example-radiofoundry.yaml")],
 ).generate(output / cp_dir.name)

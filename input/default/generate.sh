@@ -21,4 +21,5 @@ python -m dzcb \
     --dmrconfig "$DIR/example-d878uv.conf" \
     --farnsworth-template-json "$DIR/example-md-uv380.json" \
     --gb3gf \
+    --radiofoundry "$DIR/example-radiofoundry.yaml" \
 -- "$OUTPUT/$(basename "$DIR")"
