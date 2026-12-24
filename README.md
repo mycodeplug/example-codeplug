@@ -15,10 +15,11 @@ Generate DMR codeplugs from a variety of online sources using
 
 ### Repeaterbook Proximity
 
-### [Local](https://github.com/mycodeplug/dzcb/blob/main/src/dzcb/data/k7abd/Digital-Repeaters__Local.csv)
+Analog repeaters near the locations in [`prox.csv`](./input/default/prox.csv).
+Data provided by [repeaterbook.com](https://www.repeaterbook.com/).
 
-Information on these Western Washington standalone DMR repeaters was
-retrieved from Repeaterbook and respective websites in 2020 October.
+These zones need your own RepeaterBook token, and are skipped without one. See
+[RepeaterBook zones](#repeaterbook-zones).
 
 ### Simplex, GMRS, etc
 
@@ -68,6 +69,9 @@ for step-by-step instructions.
     * See README and templates in
       [dmrconfig](https://github.com/mycodeplug/dzcb/blob/main/src/dzcb/data/dmrconfig)
       for more information and other radio types.
+  * [`example-radiofoundry.yaml`](./input/default/example-radiofoundry.yaml):
+    set your Radio ID, Radio Name and boot text for
+    [RadioFoundry](https://github.com/RadioFoundry/RadioFoundry)
   * [`k7abd`](./input/default/k7abd): manually defined zones in
     K7ABD anytone-config-builder format. See N7EKB's
     [`cps-import-builder` reference data files](https://github.com/n7ekb/cps-import-builder/tree/main/reference_data_files/N7EKB_shared_files)
@@ -84,14 +88,17 @@ for step-by-step instructions.
   will automatically build all codeplugs in the [`input`](./input) directory.
 * When a [Release](../../releases) is published, the generated
   codeplugs will be hosted publicly with a stable URL.
+  * These builds leave out the RepeaterBook zones. Don't add a RepeaterBook token to
+    the workflow: anyone can download the builds of a public repo, and RepeaterBook
+    data may not be redistributed without their written permission.
 
 ### Manual
 
 #### Requirements
 
 * linux, macOS, windows
-* python 3.6+ (python 3.8 recommended)
-* [tox](https://tox.readthedocs.io/en/latest/)
+* python 3.8+ (3.11+ for the RepeaterBook zones)
+* [tox](https://tox.wiki/) 4+
 
 #### Build
 
@@ -107,3 +114,13 @@ To run the `generate.sh` shell scripts
 ```
 tox -e shell
 ```
+
+#### RepeaterBook zones
+
+To include the zones in `prox.csv`, build on your own computer with Python 3.11+:
+
+1. Log in to RepeaterBook and generate a token for **App #114** under
+   [API Applications](https://www.repeaterbook.com/user/api_apps.php).
+2. Set the `REPEATERBOOK` environment variable to the token and run `tox`.
+
+Don't commit the token, and don't publish the resulting codeplug.
