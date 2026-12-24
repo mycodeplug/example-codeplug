@@ -18,7 +18,7 @@ Generate DMR codeplugs from a variety of online sources using
 FM repeaters near the locations in [`prox.csv`](./input/default/prox.csv).
 Data provided by [repeaterbook.com](https://www.repeaterbook.com/).
 
-These zones need your own RepeaterBook token, and are skipped without one. See
+These zones need your own RepeaterBook website exports, and are skipped without them. See
 [RepeaterBook zones](#repeaterbook-zones).
 
 ### Simplex, GMRS, etc
@@ -88,8 +88,8 @@ for step-by-step instructions.
   will automatically build all codeplugs in the [`input`](./input) directory.
 * When a [Release](../../releases) is published, the generated
   codeplugs will be hosted publicly with a stable URL.
-  * These builds leave out the RepeaterBook zones. Don't add a RepeaterBook token to
-    the workflow: anyone can download the builds of a public repo, and RepeaterBook
+  * These builds leave out the RepeaterBook zones. Don't add a RepeaterBook token or
+    exports to the workflow: anyone can download the builds of a public repo, and RepeaterBook
     data may not be redistributed without their written permission.
 
 ### Manual
@@ -97,7 +97,7 @@ for step-by-step instructions.
 #### Requirements
 
 * linux, macOS, windows
-* python 3.8+ (3.11+ for the RepeaterBook zones)
+* python 3.8+
 * [tox](https://tox.wiki/) 4+
 
 #### Build
@@ -117,10 +117,10 @@ tox -e shell
 
 #### RepeaterBook zones
 
-To include the zones in `prox.csv`, build on your own computer with Python 3.11+:
+`dzcb` can't download from RepeaterBook until RepeaterBook approves its application. To
+include the zones in `prox.csv` for now, build on your own computer with
+[website exports](https://github.com/mycodeplug/dzcb/blob/main/doc/REPEATERBOOK.md#website-exports):
+set `DZCB_REPEATERBOOK_EXPORTS` to the full path of your exports folder and run `tox`.
 
-1. Log in to RepeaterBook and generate a token for **App #114** under
-   [API Applications](https://www.repeaterbook.com/user/api_apps.php).
-2. Set the `REPEATERBOOK` environment variable to the token and run `tox`.
-
-Don't commit the token, and don't publish the resulting codeplug.
+Don't commit the exports. The resulting codeplug is for your own use only: sharing it with
+other operators or publishing it needs RepeaterBook's written permission.

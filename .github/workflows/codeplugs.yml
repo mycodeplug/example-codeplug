@@ -26,7 +26,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install tox
-    # Don't add a RepeaterBook token here. Anyone can download the artifacts and
+    # Don't add a RepeaterBook token or exports here. Anyone can download the artifacts and
     # releases of a public repo, and RepeaterBook data may not be redistributed.
     - name: Build Codeplugs
       run: tox
