@@ -15,7 +15,7 @@ Generate DMR codeplugs from a variety of online sources using
 
 ### Repeaterbook Proximity
 
-Analog repeaters near the locations in [`prox.csv`](./input/default/prox.csv).
+FM repeaters near the locations in [`prox.csv`](./input/default/prox.csv).
 Data provided by [repeaterbook.com](https://www.repeaterbook.com/).
 
 These zones need your own RepeaterBook token, and are skipped without one. See
