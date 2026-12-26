@@ -18,7 +18,7 @@ Generate DMR codeplugs from a variety of online sources using
 FM repeaters near the locations in [`prox.csv`](./input/default/prox.csv).
 Data provided by [repeaterbook.com](https://www.repeaterbook.com/).
 
-These zones need your own RepeaterBook website exports, and are skipped without them. See
+These zones need your own RepeaterBook token, and are skipped without one. See
 [RepeaterBook zones](#repeaterbook-zones).
 
 ### Simplex, GMRS, etc
@@ -117,10 +117,12 @@ tox -e shell
 
 #### RepeaterBook zones
 
-`dzcb` can't download from RepeaterBook until RepeaterBook approves its application. To
-include the zones in `prox.csv` for now, build on your own computer with
-[website exports](https://github.com/mycodeplug/dzcb/blob/main/doc/REPEATERBOOK.md#website-exports):
-set `DZCB_REPEATERBOOK_EXPORTS` to the full path of your exports folder and run `tox`.
+To include the zones in `prox.csv`, build on your own computer with dzcb 0.4.2 or newer:
 
-Don't commit the exports. The resulting codeplug is for your own use only: sharing it with
+1. Log in to RepeaterBook and generate a token for **dzcb** under
+   [API Applications](https://www.repeaterbook.com/user/api_apps.php).
+2. Set the `DZCB_REPEATERBOOK_TOKEN` environment variable to the token and run `tox`
+   (`tox -r` if you have built before, to update dzcb).
+
+Don't commit the token. The resulting codeplug is for your own use only: sharing it with
 other operators or publishing it needs RepeaterBook's written permission.
