@@ -117,7 +117,7 @@ tox -e shell
 
 #### RepeaterBook zones
 
-To include the zones in `prox.csv`, build on your own computer with dzcb 0.4.2 or newer:
+To include the zones in `prox.csv`, build on your own computer:
 
 1. Log in to RepeaterBook and generate a token for **dzcb** under
    [API Applications](https://www.repeaterbook.com/user/api_apps.php).
